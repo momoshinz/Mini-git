@@ -13,6 +13,7 @@ add_executable(Mini-git
     src/storage/hash.cpp
     src/storage/blob.cpp
     src/storage/object_store.cpp
+    src/storage/tree.cpp
 )
 target_include_directories(Mini-git PRIVATE include)
 

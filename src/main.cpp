@@ -1,36 +1,44 @@
-#include "minigit/object_store.h"
+#include "minigit/tree.h"
+
 #include <iostream>
-#include <exception>
 
 int main()
 {
-    try
-    {
-        std::filesystem::path repositoryPath = "test_repository/.minigit";
+    minigit::Tree tree1;
+    minigit::Tree tree2;
 
-        minigit::ObjectStore store(repositoryPath);
+    tree1.addEntry({"z.cpp", "blob", "111aaa"});
+    tree1.addEntry({"main.cpp", "blob", "222bbb"});
+    tree1.addEntry({"src", "tree", "333ccc"});
 
-        minigit::Blob original("Hello Mini-Git!");
+    tree2.addEntry({"src", "tree", "333ccc"});
+    tree2.addEntry({"z.cpp", "blob", "111aaa"});
+    tree2.addEntry({"main.cpp", "blob", "222bbb"});
 
-        std::string hash = store.storeBlob(original);
+    minigit::Tree tree3;
 
-        std::cout << "Stored hash: " << hash << '\n';
+    tree3.addEntry({"z.cpp", "blob", "111aaa"});
+    tree3.addEntry({"main.cpp", "blob", "999xxx"});
+    tree3.addEntry({"src", "tree", "333ccc"});
 
-        std::cout << "Exists: " << store.exists(hash) << '\n';
+    std::cout << "Tree 1:\n";
+    std::cout << tree1.serialize() << '\n';
 
-        minigit::Blob loaded = store.readBlob(hash);
+    std::cout << "Tree 2:\n";
+    std::cout << tree2.serialize() << '\n';
 
-        std::cout << "Loaded content: "
-                  << loaded.getContent() << '\n';
+    std::cout << "Tree 1 Hash: " << tree1.getHash() << '\n';
+    std::cout << "Tree 2 Hash: " << tree2.getHash() << '\n';
 
-        std::cout << "Loaded hash: "
-                  << loaded.getHash() << '\n';
-    }
-    catch (const std::exception &e)
-    {
-        std::cerr << "Error: " << e.what() << '\n';
-        return 1;
-    }
+    std::cout << "Hashes equal: "
+              << (tree1.getHash() == tree2.getHash())
+              << '\n';
+
+    std::cout << "\nTree 3 Hash: " << tree3.getHash() << '\n';
+
+    std::cout << "Tree 1 and Tree 3 equal: "
+              << (tree1.getHash() == tree3.getHash())
+              << '\n';
 
     return 0;
 }
