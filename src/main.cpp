@@ -1,8 +1,13 @@
+#include "minigit/hash.h"
+
 #include <iostream>
 
-int main(int argc, char* argv[])
+int main()
 {
-    std::cout << "MiniGit Engine Started!" << std::endl;
+    std::string input = "hello";
+
+    std::cout << "Input: " << input << '\n';
+    std::cout << "SHA-256: " << minigit::sha256(input) << '\n';
 
     return 0;
 }
