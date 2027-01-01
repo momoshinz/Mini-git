@@ -1,12 +1,36 @@
-#include "minigit/hash.h"
+#include "minigit/object_store.h"
 #include <iostream>
+#include <exception>
 
 int main()
 {
-    std::string input = "hello";
+    try
+    {
+        std::filesystem::path repositoryPath = "test_repository/.minigit";
 
-    std::cout << "Input: " << input << '\n';
-    std::cout << "SHA-256: " << minigit::sha256(input) << '\n';
+        minigit::ObjectStore store(repositoryPath);
+
+        minigit::Blob original("Hello Mini-Git!");
+
+        std::string hash = store.storeBlob(original);
+
+        std::cout << "Stored hash: " << hash << '\n';
+
+        std::cout << "Exists: " << store.exists(hash) << '\n';
+
+        minigit::Blob loaded = store.readBlob(hash);
+
+        std::cout << "Loaded content: "
+                  << loaded.getContent() << '\n';
+
+        std::cout << "Loaded hash: "
+                  << loaded.getHash() << '\n';
+    }
+    catch (const std::exception &e)
+    {
+        std::cerr << "Error: " << e.what() << '\n';
+        return 1;
+    }
 
     return 0;
 }
