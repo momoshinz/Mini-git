@@ -1,44 +1,44 @@
-#include "minigit/tree.h"
+#include "minigit/object_store.h"
 
 #include <iostream>
+#include <exception>
 
 int main()
 {
-    minigit::Tree tree1;
-    minigit::Tree tree2;
+    try
+    {
+        std::filesystem::path repositoryPath = "test_repository/.minigit";
 
-    tree1.addEntry({"z.cpp", "blob", "111aaa"});
-    tree1.addEntry({"main.cpp", "blob", "222bbb"});
-    tree1.addEntry({"src", "tree", "333ccc"});
+        minigit::ObjectStore store(repositoryPath);
 
-    tree2.addEntry({"src", "tree", "333ccc"});
-    tree2.addEntry({"z.cpp", "blob", "111aaa"});
-    tree2.addEntry({"main.cpp", "blob", "222bbb"});
+        minigit::Tree original;
 
-    minigit::Tree tree3;
+        original.addEntry({"main.cpp", "blob", "111aaa"});
+        original.addEntry({"README.md", "blob", "222bbb"});
+        original.addEntry({"src", "tree", "333ccc"});
 
-    tree3.addEntry({"z.cpp", "blob", "111aaa"});
-    tree3.addEntry({"main.cpp", "blob", "999xxx"});
-    tree3.addEntry({"src", "tree", "333ccc"});
+        std::string originalHash = store.storeTree(original);
 
-    std::cout << "Tree 1:\n";
-    std::cout << tree1.serialize() << '\n';
+        std::cout << "Original Tree Hash: "
+                  << originalHash << '\n';
 
-    std::cout << "Tree 2:\n";
-    std::cout << tree2.serialize() << '\n';
+        minigit::Tree loaded = store.readTree(originalHash);
 
-    std::cout << "Tree 1 Hash: " << tree1.getHash() << '\n';
-    std::cout << "Tree 2 Hash: " << tree2.getHash() << '\n';
+        std::cout << "Loaded Tree Hash: "
+                  << loaded.getHash() << '\n';
 
-    std::cout << "Hashes equal: "
-              << (tree1.getHash() == tree2.getHash())
-              << '\n';
+        std::cout << "Loaded Tree Content:\n"
+                  << loaded.serialize() << '\n';
 
-    std::cout << "\nTree 3 Hash: " << tree3.getHash() << '\n';
-
-    std::cout << "Tree 1 and Tree 3 equal: "
-              << (tree1.getHash() == tree3.getHash())
-              << '\n';
+        std::cout << "Hashes equal: "
+                  << (originalHash == loaded.getHash())
+                  << '\n';
+    }
+    catch (const std::exception &e)
+    {
+        std::cerr << "Error: " << e.what() << '\n';
+        return 1;
+    }
 
     return 0;
 }

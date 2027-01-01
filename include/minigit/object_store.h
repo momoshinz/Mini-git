@@ -3,7 +3,7 @@
 
 #include <string>
 #include <filesystem>
-
+#include "minigit/tree.h"
 #include "minigit/blob.h"
 
 namespace minigit
@@ -23,6 +23,10 @@ namespace minigit
         Blob readBlob(const std::string &hash) const;
 
         bool exists(const std::string &hash) const;
+
+        std::string storeTree(const Tree &tree);
+
+        Tree readTree(const std::string &hash) const;
     };
 }
 

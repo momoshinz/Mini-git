@@ -2,6 +2,7 @@
 #include "minigit/hash.h"
 #include <algorithm>
 #include <sstream>
+#include <stdexcept>
 
 namespace minigit
 {
@@ -33,5 +34,27 @@ namespace minigit
     std::string Tree::getHash() const
     {
         return sha256(serialize());
+    }
+
+    void Tree::deserialize(const std::string &data)
+    {
+        entries.clear();
+
+        std::istringstream input(data);
+
+        std::string name;
+        std::string type;
+        std::string hash;
+
+        while (std::getline(input, name, '\0'))
+        {
+            if (!std::getline(input, type, '\0'))
+                throw std::runtime_error("Invalid tree data!");
+
+            if (!std::getline(input, hash))
+                throw std::runtime_error("Invalid tree data!");
+
+            entries.push_back({name, type, hash});
+        }
     }
 }

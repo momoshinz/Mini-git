@@ -24,6 +24,8 @@ namespace minigit
         std::string serialize() const;
 
         std::string getHash() const;
+
+        void deserialize(const std::string &data);
     };
 }
 
