@@ -1,5 +1,4 @@
 #include "minigit/hash.h"
-
 #include <iostream>
 
 int main()
