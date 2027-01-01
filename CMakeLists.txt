@@ -11,8 +11,9 @@ find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 add_executable(Mini-git
     src/main.cpp
     src/storage/hash.cpp
+    src/storage/blob.cpp
+    src/storage/object_store.cpp
 )
-
 target_include_directories(Mini-git PRIVATE include)
 
 target_link_libraries(Mini-git PRIVATE OpenSSL::Crypto)
